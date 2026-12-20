@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import secrets
 import subprocess
+import sys
 import threading
 import webbrowser
 
@@ -78,8 +79,10 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError('Send a single link.')
             data = json.loads(self.rfile.read(length))
             if self.path == '/folder' and not phone:
-                import tkinter.filedialog
-                selected = tkinter.filedialog.askdirectory(initialdir=folder, mustexist=True)
+                # Tk needs its own main thread, independent of the HTTP workers.
+                selected = subprocess.check_output(
+                    [sys.executable, __file__, '--choose', str(folder)]
+                ).decode('utf8')
                 if selected:
                     folder = Path(selected)
                 return self.reply({'folder': str(folder)})
@@ -98,6 +101,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--choose']:
+        import tkinter.filedialog
+        selected = tkinter.filedialog.askdirectory(initialdir=sys.argv[2], mustexist=True)
+        sys.stdout.buffer.write(selected.encode('utf8'))
+        sys.exit()
     desktop = ThreadingHTTPServer(('127.0.0.1', 8731), Handler)
     if os.getenv('SNATCH_PHONE') == '1':
         key = Path.home() / '.snatch-token'
