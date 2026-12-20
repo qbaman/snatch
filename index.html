@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snatch by aman</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#10302f,transparent 65%),#061112;color:#ebf7f4;font:15px/1.5 "Segoe UI",Arial,sans-serif;color-scheme:dark;min-height:100vh;display:grid;place-items:center}
+main{width:min(610px,92vw);padding:36px 0}
+header,.row,.field,button,footer{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}
+header{margin:0 3px 24px}
+h1{display:flex;align-items:center;gap:11px;margin:0;font-size:32px;letter-spacing:-1.5px}
+small{color:#94a6a6;font-size:12px;font-weight:400;letter-spacing:0;align-self:flex-end;margin-bottom:8px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+h1 svg{background:#70f1c6;color:#06201b;width:38px;height:38px;padding:6px;border-radius:12px;stroke-width:2.4}
+#signal{display:flex;gap:3px;align-items:center}
+i{width:3px;background:#68eac3;border-radius:4px}
+form{padding:30px;background:#0e2021;border:1px solid #243c3d;border-radius:22px;box-shadow:0 24px 60px #0003}
+label,.label{display:block;font-weight:600;font-size:14px;margin-bottom:9px}
+button,input,select{font:inherit;color:inherit;border:none;background:none;min-width:0}
+button,select{cursor:pointer}
+button{justify-content:center;border-radius:9px;font-weight:600;font-size:14px;padding:9px 14px}
+.field,select,.choices{background:#081617;border:1px solid #2b4444;border-radius:11px;height:50px;width:100%}
+.field{padding:0 8px 0 15px;color:#90aaaa}
+input{flex:1;color:white}
+.field:focus-within{border-color:#70f1c6}
+input[type=url]{outline:none}
+#paste,#change{color:#7beecb;font-size:13px;background:#173632}
+#change{background:none;padding-right:0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0 16px}
+select{padding:0 12px;background-color:#081617}
+.choices{display:flex;padding:4px}
+.choices button{flex:1;color:#8ca5a5}
+button[aria-pressed=true]{color:#77f5cd;background:#183f38;box-shadow:inset 0 0 0 1px #306859}
+#audioRow{margin:0;padding:6px 0 22px}
+input[type=checkbox]{appearance:none;flex:none;margin:0;width:40px;border-radius:20px;background:#385252;padding:3px;cursor:pointer}
+input[type=checkbox]:before{display:block;content:"";height:16px;width:16px;border-radius:50%;background:#fff}
+input:checked{background:#70efc6}
+input:checked:before{transform:translateX(18px);background:#09241e}
+.destination{border-top:1px solid #233939;padding:18px 0;color:#aec3c3;font-size:14px}
+#folder{flex:1;overflow-wrap:anywhere}
+#go{background:#72efc7;color:#06231c;width:100%;height:51px;font-size:16px}
+button:hover{filter:brightness(1.12)}
+:disabled{opacity:.5;cursor:default}
+footer{margin:18px 4px 0;font-size:12px;color:#8ba5a4}
+footer span:first-child:before{content:"";display:inline-block;background:#72efc7;width:6px;height:6px;border-radius:50%;margin-right:7px}
+#status{margin-top:18px;font-size:14px;overflow-wrap:anywhere}
+progress{width:100%;height:7px;accent-color:#70efc6}
+[hidden]{display:none}
+@media(max-width:520px){form{padding:20px}.options{grid-template-columns:1fr;gap:14px}footer{flex-wrap:wrap}#signal i:nth-child(n+22){display:none}}
+</style>
+<main>
+<header><h1><svg viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 16v4h16v-4"/></svg>Snatch <small>by aman</small></h1><div id="signal" aria-hidden="true"></div></header>
+<form>
+<label for="url">Video link</label>
+<div class="field"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>
+<input id="url" type="url" required autocomplete="off" placeholder="Paste a video URL"><button type="button" id="paste">Paste</button></div>
+<div class="options">
+<div><span class="label">Format</span><div class="choices">
+<button type="button" aria-pressed="true" id="mp4"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>MP4</button>
+<button type="button" aria-pressed="false" id="mp3"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-3v12"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>MP3</button>
+</div></div>
+<div><label for="quality">Quality</label><select id="quality"><option value="best">Best available</option><option value="1080">Up to 1080p</option><option value="720">Up to 720p</option><option value="480">Up to 480p</option></select></div>
+</div>
+<label id="audioRow" class="row">Include audio <input type="checkbox" checked id="audio"></label>
+<div class="destination row"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></svg><span id="folder">Downloads</span><button type="button" id="change">Change</button></div>
+<button id="go" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 16v4h16v-4"/></svg><span>Download MP4</span></button>
+<div id="status" role="status" hidden><span></span><progress max="100"></progress></div>
+</form>
+<footer><span>Local only</span><span>YouTube &nbsp;·&nbsp; Instagram &nbsp;·&nbsp; X &nbsp;·&nbsp; TikTok</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+for(let h of [4,8,14,7,18,29,14,8,18,33,43,24,10,15,26,12,6,13,21,36,26,15,9,17,24,12,5,9,4]){
+ const bar=document.createElement('i')
+ bar.style.cssText='height:'+h+'px;opacity:'+(0.3+h/60)
+ $('signal').append(bar)
+}
+let fmt='mp4', error=''
+for(const id of ['mp3','mp4']) $(id).onclick=()=>{
+ fmt=id
+ for(const b of ['mp3','mp4']) $(b).setAttribute('aria-pressed',id===b)
+ $('audioRow').hidden=$('quality').disabled=id==='mp3'
+ if(id==='mp3') $('quality').value='best'
+ $('go').lastElementChild.textContent='Download '+id.toUpperCase()
+}
+$('paste').onclick=async()=>{
+ try{$('url').value=(await navigator.clipboard.readText()).trim()}
+ catch{$('url').focus();error='Paste directly into the link field.'}
+}
+async function post(path,body){
+ error=''
+ try{
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(!r.ok) error=(await r.json()).message || 'Could not complete request.'
+ }catch{error='Check that Snatch is running on your PC.'}
+ await refresh()
+}
+$('change').onclick=()=>post('/folder',{})
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ $('go').disabled=true
+ post('/download',{url:$('url').value,fmt,quality:$('quality').value,audio:$('audio').checked})
+}
+async function refresh(){
+ try{
+ const s=await (await fetch('/status')).json()
+ $('folder').textContent=s.folder
+ $('go').disabled=$('change').disabled=s.running
+ $('status').hidden=!error && s.message==='Ready'
+ $('status').firstElementChild.textContent=error||s.message
+ const bar=$('status').lastElementChild
+ bar.hidden=!s.running
+ bar.value=s.percent
+ }catch{
+ $('go').disabled=true
+ $('status').hidden=false
+ $('status').firstElementChild.textContent='Disconnected. Open run.cmd on your PC.'
+ }
+}
+refresh()
+setInterval(refresh,900)
+</script>
+</html>
