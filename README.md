@@ -1,4 +1,4 @@
-# Snatch <sub>by aman</sub>
+# Snatch <sub>by <a href="https://github.com/qbaman">aman</a> and <a href="https://github.com/Bail3y24">bailey</a></sub>
 
 Save a video link as MP4 or extract its audio as MP3 on your own Windows PC. Snatch is free for personal use. Only download material you own or have permission to save, and follow the site's terms.
 
