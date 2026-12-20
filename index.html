@@ -7,11 +7,15 @@
     * {
       box-sizing: border-box;
     }
+    :root {
+      --green: #1db954;
+      --highlight: #1ed760;
+      --muted: #b3b3b3;
+    }
     body {
       margin: 0;
-      background:
-        radial-gradient(ellipse at 50% 0, #10302f, transparent 65%), #061112;
-      color: #ebf7f4;
+      background: #000;
+      color: #fff;
       font:
         15px/1.5 "Segoe UI",
         Arial,
@@ -51,7 +55,7 @@
       letter-spacing: -1.5px;
     }
     small {
-      color: #94a6a6;
+      color: var(--muted);
       font-size: 12px;
       font-weight: 400;
       letter-spacing: 0;
@@ -69,8 +73,8 @@
       flex: none;
     }
     h1 svg {
-      background: #70f1c6;
-      color: #06201b;
+      background: var(--green);
+      color: #000;
       width: 38px;
       height: 38px;
       padding: 6px;
@@ -84,15 +88,15 @@
     }
     i {
       width: 3px;
-      background: #68eac3;
+      background: var(--green);
       border-radius: 4px;
     }
     form {
       padding: 30px;
-      background: #0e2021;
-      border: 1px solid #243c3d;
+      background: #181818;
+      border: 1px solid #303030;
       border-radius: 22px;
-      box-shadow: 0 24px 60px #0003;
+
     }
     label,
     .label {
@@ -124,31 +128,31 @@
     .field,
     select,
     .choices {
-      background: #081617;
-      border: 1px solid #2b4444;
+      background: #101010;
+      border: 1px solid #444;
       border-radius: 11px;
       height: 50px;
       width: 100%;
     }
     .field {
       padding: 0 8px 0 15px;
-      color: #90aaaa;
+      color: var(--muted);
     }
     input {
       flex: 1;
       color: white;
     }
     .field:focus-within {
-      border-color: #70f1c6;
+      border-color: var(--green);
     }
     input[type="url"] {
       outline: none;
     }
     #paste,
     #change {
-      color: #7beecb;
+      color: var(--highlight);
       font-size: 13px;
-      background: #173632;
+      background: #282828;
     }
     #change {
       background: none;
@@ -162,7 +166,7 @@
     }
     select {
       padding: 0 12px;
-      background-color: #081617;
+      background-color: #101010;
     }
     .choices {
       display: flex;
@@ -170,12 +174,12 @@
     }
     .choices button {
       flex: 1;
-      color: #8ca5a5;
+      color: var(--muted);
     }
     button[aria-pressed="true"] {
-      color: #77f5cd;
-      background: #183f38;
-      box-shadow: inset 0 0 0 1px #306859;
+      color: var(--highlight);
+      background: #152d1e;
+      box-shadow: inset 0 0 0 1px var(--green);
     }
     #audioRow {
       margin: 0;
@@ -187,7 +191,7 @@
       margin: 0;
       width: 40px;
       border-radius: 20px;
-      background: #385252;
+      background: #555;
       padding: 3px;
       cursor: pointer;
     }
@@ -200,16 +204,16 @@
       background: #fff;
     }
     input:checked {
-      background: #70efc6;
+      background: var(--green);
     }
     input:checked:before {
       transform: translateX(18px);
-      background: #09241e;
+      background: #000;
     }
     .destination {
-      border-top: 1px solid #233939;
+      border-top: 1px solid #303030;
       padding: 18px 0;
-      color: #aec3c3;
+      color: #ccc;
       font-size: 14px;
     }
     #folder {
@@ -217,11 +221,17 @@
       overflow-wrap: anywhere;
     }
     #go {
-      background: #72efc7;
-      color: #06231c;
+      background: var(--green);
+      color: #000;
       width: 100%;
       height: 51px;
       font-size: 16px;
+    }
+    input::placeholder {
+      color: #999;
+    }
+    :focus-visible {
+      outline-color: var(--highlight);
     }
     button:hover {
       filter: brightness(1.12);
@@ -233,12 +243,12 @@
     footer {
       margin: 18px 4px 0;
       font-size: 12px;
-      color: #8ba5a4;
+      color: var(--muted);
     }
     footer span:first-child:before {
       content: "";
       display: inline-block;
-      background: #72efc7;
+      background: var(--green);
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -252,7 +262,7 @@
     progress {
       width: 100%;
       height: 7px;
-      accent-color: #70efc6;
+      accent-color: var(--green);
     }
     [hidden] {
       display: none;
