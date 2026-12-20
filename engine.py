@@ -49,7 +49,7 @@ def download(options, folder, progress):
         selector = f'bv{cap}/b{cap}'
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
-        cmd = [sys.executable, '-m', 'yt_dlp', '--ignore-config', '--no-playlist',
+        cmd = [sys.executable, '-m', 'yt_dlp', '--ignore-config', '--compat-options', 'no-certifi', '--no-playlist',
                '--playlist-items', '1', '--windows-filenames', '--restrict-filenames',
                '--newline', '--no-colors', '--encoding', 'utf-8', '--no-simulate',
                '--progress', '--progress-template', 'download:P%(progress._percent_str)s',
